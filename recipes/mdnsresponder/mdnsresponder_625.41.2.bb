@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/freenas/mDNSResponder"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${B}/LICENSE;md5=31c50371921e0fb731003bbc665f29bf"
 
-SRC_URI = "git://github.com/freenas/mDNSResponder.git;destsuffix=mDNSResponder-${PV};branch=mDNSResponder-625.41.2"
+SRC_URI = "git://github.com/freenas/mDNSResponder.git;destsuffix=mDNSResponder-${PV};branch=mDNSResponder-625.41.2;protocol=https"
 SRC_URI += "\
            file://001-owrt_compile.patch \
            file://100-oe_compile.patch \
@@ -30,7 +30,7 @@ EXTRA_OEMAKE = " \
     "
 
 USERADD_PACKAGES = "${PN}"
-USERADD_PARAM_${PN} = "--system --home-dir /nonexistent --shell /bin/false --groups inet mdns"
+USERADD_PARAM:${PN} = "--system --home-dir /nonexistent --shell /bin/false --groups inet mdns"
 
 do_configure() {
 }
@@ -85,11 +85,11 @@ do_install () {
 
 FILES_SOLIBSDEV = ""
 
-FILES_mdnsd = "${sbindir}/mdnsd \
+FILES:mdnsd = "${sbindir}/mdnsd \
                ${libdir}/libnss_mdns-0.2.so \
                ${sysconfdir}/nss_mdns.conf"
 
-FILES_${PN} += "${libdir}/libdns_sd.so \
+FILES:${PN} += "${libdir}/libdns_sd.so \
                 ${bindir}/dns-sd \
                 ${systemd_system_unitdir} \
                 ${bindir}/mDNSClient \
@@ -99,13 +99,13 @@ FILES_${PN} += "${libdir}/libdns_sd.so \
                 ${bindir}/mDNSResponder \
                 ${sysconfdir}/mDNSResponder.conf"
 
-FILES_${PN}-dev += "${includedir}/dns_sd.h"
+FILES:${PN}-dev += "${includedir}/dns_sd.h"
 
-FILES_${PN}-man += "${mandir}/man8/mdnsd.8 \
+FILES:${PN}-man += "${mandir}/man8/mdnsd.8 \
                     ${mandir}/man5/nss_mdns.conf.5 \
                     ${mandir}/man8/libnss_mdns.8"
 
 PACKAGES = "mdnsd ${PN}-dev ${PN} ${PN}-man ${PN}-dbg"
 
-SYSTEMD_SERVICE_${PN} = "mdnsresponder.service"
-SYSTEMD_SERVICE_${PN} += "mdnsd.service"
+SYSTEMD_SERVICE:${PN} = "mdnsresponder.service"
+SYSTEMD_SERVICE:${PN} += "mdnsd.service"
